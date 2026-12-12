@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>확인 사례 테스트</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; line-height: 1.8; }
+    .pass { color: #2f5d3a; }
+    .fail { color: #b3261e; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>확인 사례 테스트</h1>
+  <ul id="out"></ul>
+  <p id="summary"></p>
+
+  <script src="../js/Project.js"></script>
+  <script src="../js/ProjectCollection.js"></script>
+  <script>
+    let passed = 0, total = 0;
+
+    function check(name, condition) {
+      total++;
+      if (condition) passed++;
+      const li = document.createElement("li");
+      li.className = condition ? "pass" : "fail";
+      li.textContent = (condition ? "PASS  " : "FAIL  ") + name;
+      document.getElementById("out").appendChild(li);
+    }
+
+    function throws(fn) {
+      try { fn(); return false; } catch (e) { return true; }
+    }
+
+    const base = { title: "A", start: "2026-01", end: "2026-02", tags: ["Python"] };
+    const c = new ProjectCollection();
+    c.add(new Project(base));
+    c.add(new Project({ ...base, title: "B", start: "2026-05", end: "2026-06", tags: ["C"] }));
+    c.add(new Project({ ...base, title: "C", start: "2026-03", end: "2026-04" }));
+
+    check("정상: Python 태그 필터는 2건",
+      c.filterByTag("Python").length === 2);
+    check("정상: 전체 목록은 최신순(B, C, A)",
+      c.filterByTag(null).map(p => p.title).join() === "B,C,A");
+
+    check("경계: 없는 태그는 0건",
+      c.filterByTag("Java").length === 0);
+
+    check("예외: 제목이 비어 있으면 거부",
+      throws(() => new Project({ ...base, title: "  " })));
+    check("예외: 종료일이 시작일보다 빠르면 거부",
+      throws(() => new Project({ ...base, start: "2026-05", end: "2026-01" })));
+
+    const beforeCount = c.all().length;
+    const rejected = throws(() => c.add(new Project(base)));
+    check("예외: 같은 제목 추가는 거부되고 개수는 그대로",
+      rejected && c.all().length === beforeCount);
+
+    c.filterByTag("C");
+    check("상태 유지: 필터 후에도 원본 순서 그대로(A, B, C)",
+      c.all().map(p => p.title).join() === "A,B,C");
+
+    check("예외: 태그가 없으면 거부",
+      throws(() => new Project({ ...base, title: "E", tags: [] })));
+    check("예외: 기간 형식이 틀리면 거부",
+      throws(() => new Project({ ...base, title: "F", start: "2026/01" })));
+
+    c.add(new Project({ ...base, title: "D", tags: ["Java"] }));
+    check("확장: 새 태그(Java)를 추가하면 tags()에 반영",
+      c.tags().includes("Java"));
+
+    document.getElementById("summary").textContent =
+      `결과: ${passed} / ${total} 통과`;
+  </script>
+</body>
+</html>

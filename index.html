@@ -54,35 +54,9 @@
       <h2>Projects</h2>
       <p class="note">'Sample' 표시가 붙은 항목은 형식을 보여 주기 위한 자리 표시이며, 실제 활동이 생기면 교체할 예정입니다.</p>
 
-      <div class="project-list">
-        <article class="project" data-start="2026-11" data-end="2026-11" data-tags="HTML,CSS,GitHub Pages">
-          <h3>개인 포트폴리오 웹사이트</h3>
-          <p class="period">2026.11 ~ 2026.11</p>
-          <p class="desc">지금 이 페이지입니다. HTML과 CSS로 구성했습니다.</p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
-        </article>
-
-        <article class="project sample" data-start="2026-09" data-end="2026-10" data-tags="Python">
-          <h3>수업 과제 프로젝트 <span class="badge">Sample</span></h3>
-          <p class="period">2026.09 ~ 2026.10</p>
-          <p class="desc">수업에서 진행한 과제를 소개할 자리입니다. 목표, 맡은 역할, 배운 점을 적습니다.</p>
-          <ul class="tags"><li>Python</li></ul>
-        </article>
-
-        <article class="project sample" data-start="2026-03" data-end="2026-06" data-tags="C">
-          <h3>C 언어 미니 프로그램 <span class="badge">Sample</span></h3>
-          <p class="period">2026.03 ~ 2026.06</p>
-          <p class="desc">C로 만든 작은 프로그램을 소개할 자리입니다. 구현한 기능과 어려웠던 점을 적습니다.</p>
-          <ul class="tags"><li>C</li></ul>
-        </article>
-
-        <article class="project sample" data-start="2026-07" data-end="2026-08" data-tags="Python">
-          <h3>팀 프로젝트 <span class="badge">Sample</span></h3>
-          <p class="period">2026.07 ~ 2026.08</p>
-          <p class="desc">팀으로 진행한 활동을 소개할 자리입니다. 협업 방식과 본인이 기여한 부분을 적습니다.</p>
-          <ul class="tags"><li>Python</li></ul>
-        </article>
-      </div>
+      <div id="project-filters" class="filters"></div>
+      <div id="project-list" class="project-list"></div>
+      <p id="project-empty" class="note" hidden>조건에 맞는 프로젝트가 없습니다.</p>
     </section>
 
     <section id="education">
@@ -115,6 +89,12 @@
   <footer class="site-footer">
     <p>© 2026 이정서</p>
   </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/Project.js"></script>
+  <script src="js/ProjectCollection.js"></script>
+  <script src="js/ProjectView.js"></script>
+  <script src="js/main.js"></script>
 
 </body>
 </html>
